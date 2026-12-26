@@ -183,5 +183,71 @@ public class StudentManagerTest {
         assertTrue(output.toString().contains("No students"));
     }
 
+    @Test
+    public void testDisplayStudentsByGpa() {
+        StudentManager manager = new StudentManager();
+        Student student = new Student("Nate", 1346, 2.5);
+        Student student1 = new Student("Nathan", 1106, 3.7);
+        Student student2 = new Student("Nathaniel", 5938, 0.1);
+
+        manager.addStudent((student));
+        manager.addStudent(student1);
+        manager.addStudent(student2);
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        System.setOut(new PrintStream(output));
+
+        manager.displayStudentsByGpa();
+
+        System.setOut(originalOut);
+
+        String result = output.toString();
+
+        assertTrue(result.indexOf("Nathan, ID: 1106") <
+                result.indexOf("Nate, ID: 1346"));
+
+        assertTrue(result.indexOf("Nate, ID: 1346") <
+                result.indexOf("Nathaniel, ID: 5938"));
+    }
+
+    @Test
+    public void testDisplayStudentsByName() {
+        StudentManager manager = new StudentManager();
+        Student student = new Student("Mary", 1346, 2.5);
+        Student student1 = new Student("Nathan", 1106, 3.7);
+        Student student2 = new Student("Alan", 5938, 0.1);
+        Student student3 = new Student("alex", 9372, 2.3);
+
+        manager.addStudent((student));
+        manager.addStudent(student1);
+        manager.addStudent(student2);
+        manager.addStudent(student3);
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        System.setOut(new PrintStream(output));
+
+        manager.displayStudentsByName();
+
+        System.setOut(originalOut);
+
+        String result = output.toString();
+
+        assertTrue(result.indexOf("Alan, ID: 5938") <
+                result.indexOf("Mary, ID: 1346"));
+
+        assertTrue(result.indexOf("Mary, ID: 1346") <
+                result.indexOf("Nathan, ID: 1106"));
+
+        assertTrue(result.indexOf("Alan, ID: 5938") <
+                result.indexOf("alex, ID: 9372"));
+
+        assertTrue(result.indexOf("alex, ID: 9372") <
+                result.indexOf("Mary, ID: 1346"));
+    }
+
 
 }

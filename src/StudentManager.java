@@ -1,5 +1,6 @@
 import java.util.*;
 
+
 public class StudentManager {
     private ArrayList<Student> students;
 
@@ -82,6 +83,32 @@ public class StudentManager {
         return highest;
     }
 
+    public void displayStudentsByGpa() {
+        if(students.isEmpty()){
+            System.out.println("No students found");
+            return;
+        }
+        Comparator<Student> byGpa =
+                (s1, s2) -> Double.compare(s2.getGpa(), s1.getGpa());
+        students.sort(byGpa);
+        for(int i = 0; i < students.size(); i++){
+            System.out.println(students.get(i));
+        }
+    }
+
+
+    public void displayStudentsByName() {
+        if(students.isEmpty()){
+            System.out.println("No students found");
+            return;
+        }
+        Comparator<Student> byName =
+                (s1, s2) -> s1.getName().compareToIgnoreCase(s2.getName());
+        students.sort(byName);
+        for(int i = 0; i < students.size(); i++){
+            System.out.println(students.get(i));
+        }
+    }
 
 
 }

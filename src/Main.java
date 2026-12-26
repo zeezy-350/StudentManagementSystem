@@ -35,6 +35,8 @@ public class Main {
                     "5. Calculate Average GPA\n" +
                     "6. Find Student With Highest GPA\n" +
                     "7. Update Student\n" +
+                    "8. Order by GPA highest to lowest\n" +
+                    "9. Display students in alphabetical order\n" +
                     "0. Exit\n" +
                     "\n" +
                     "Enter your choice:");
@@ -185,6 +187,17 @@ public class Main {
                         }
 
                         break;
+
+                case 8:
+                    //order by gpa in descending order
+                    manager.displayStudentsByGpa();
+                    break;
+
+                case 9:
+                    //order alphabetically
+                    manager.displayStudentsByName();
+                    break;
+
 
                 case 0:
                     System.out.println("Exiting program...");
