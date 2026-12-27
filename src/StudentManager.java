@@ -1,4 +1,9 @@
 import java.util.*;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.BufferedReader;
+import java.io.FileReader;
 
 
 public class StudentManager {
@@ -9,6 +14,12 @@ public class StudentManager {
     }
 
     public boolean addStudent(Student student){
+        if(student == null){
+            return false;
+        }
+        if(student.getName().isBlank()){
+            return false;
+        }
         if(findStudent(student.getStudentId()) == null){
             students.add(student);
             return true;
@@ -39,13 +50,17 @@ public class StudentManager {
 
     public boolean updateStudent(int id, String newName, double newGpa) {
         Student student = findStudent(id);
-        if(student == null){
+        if (student == null) {
             return false;
-        }else{
+        }
+        if(newName == null || newName.isBlank()){
+            return false;
+        }if(newGpa > 4.0 || newGpa < 0.0) {
+            return false;
+        }
             student.setName(newName);
             student.setGpa(newGpa);
             return true;
-        }
     }
 
     public void displayAllStudents(){
@@ -107,6 +122,35 @@ public class StudentManager {
         students.sort(byName);
         for(int i = 0; i < students.size(); i++){
             System.out.println(students.get(i));
+        }
+    }
+
+    public void saveStudentsToFile(String filename) throws IOException {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filename))) {
+            for (int i = 0; i < students.size(); i++) {
+                writer.write(students.get(i).getName());
+                writer.write(", ");
+                writer.write(String.valueOf(students.get(i).getStudentId()));
+                writer.write(", ");
+                writer.write(String.valueOf(students.get(i).getGpa()));
+                writer.newLine();
+            }
+        }
+    }
+
+    public void loadStudentsFromFile(String filename) throws IOException {
+        students.clear();
+        try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
+            String line;
+            int studentId;
+            double gpa;
+            while ((line = reader.readLine()) != null){
+                String[] data = line.split(",");
+                studentId = Integer.parseInt(data[1].trim());
+                gpa = Double.parseDouble(data[2].trim());
+                Student student = new Student(data[0].trim(), studentId, gpa);
+                addStudent(student);
+            }
         }
     }
 

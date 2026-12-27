@@ -1,28 +1,18 @@
 import java.util.*;
+import java.io.IOException;
+import java.io.FileNotFoundException;
+import java.io.BufferedReader;
+import java.io.FileReader;
 public class Main {
     public  static void main(String[] args){
-        /*Student don = new Student("Don", 6769, 1.9);
-        don.setStudentId(6167);
-        don.setGpa(1.8);
-        System.out.println(don);
-        Student nate = new Student("Nate", 1106, 3.3);
-        Student dave = new Student("Dave", 2943, 2.6);
-        Student vegeta = new Student("Vegeta", 2947, 0.1);
-
         StudentManager manager = new StudentManager();
-        manager.addStudent(nate);
-        manager.addStudent(don);
-        manager.addStudent(dave);
-        manager.addStudent(vegeta);
-        manager.displayAllStudents();
-        System.out.println(manager.calculateAverageGpa());
-        System.out.println(manager.findStudentWithHighestGpa());
-        System.out.println(manager.findStudent(2943));
-        manager.removeStudent(6167);
-        System.out.println("");
-        manager.displayAllStudents();
-        System.out.println();*/
-        StudentManager manager = new StudentManager();
+        try {
+            manager.loadStudentsFromFile("students.txt");
+        } catch (FileNotFoundException e) {
+            System.out.println("No saved records found. Starting fresh.");
+        } catch (IOException e) {
+            System.out.println("Error loading student records: " + e.getMessage());
+        }
         Scanner scanner = new Scanner(System.in);
         int option = 8;
         while(option != 0) {
@@ -54,8 +44,12 @@ public class Main {
             switch (option) {
                 case 1:
                     //add student
-                    System.out.println("Pick a name");
-                    String name = scanner.nextLine();
+                        System.out.println("Enter student name");
+                        String name = scanner.nextLine();
+                        while(name.isBlank()){
+                            System.out.println("Name cannot be blank, enter student name");
+                            name = scanner.nextLine();
+                        }
                     System.out.println("Enter Student ID");
                     int id;
                     while (!scanner.hasNextInt()) {
@@ -164,6 +158,10 @@ public class Main {
                         System.out.println("Enter new name");
                     }
                     String newName = scanner.nextLine();
+                    while(newName.isBlank()){
+                        System.out.println("Name cannot be blank, enter student name");
+                        newName = scanner.nextLine();
+                    }
                         System.out.println("Enter new gpa");
                         while (!scanner.hasNextDouble()) {
                             System.out.println("Not a valid number");
@@ -206,6 +204,12 @@ public class Main {
                 default:
                     System.out.println("Invalid option.");
             }
+        }
+
+        try {
+            manager.saveStudentsToFile("students.txt");
+        } catch (IOException e) {
+            System.out.println("Error saving students: " + e.getMessage());
         }
 
 

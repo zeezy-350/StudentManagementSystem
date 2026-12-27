@@ -249,5 +249,37 @@ public class StudentManagerTest {
                 result.indexOf("Mary, ID: 1346"));
     }
 
+    @Test
+    public void testAddStudentBlankName(){
+        StudentManager manager = new StudentManager();
+        Student student = new Student(" ", 1346, 2.5);
+
+        boolean result = manager.addStudent(student);
+
+        assertFalse(result);
+    }
+
+    @Test
+    public void testAddStudentNull() {
+        StudentManager manager = new StudentManager();
+
+        boolean result = manager.addStudent(null);
+
+        assertFalse(result);
+
+    }
+
+    @Test
+    public void testUpdateStudentInvalidGpa() {
+        StudentManager manager = new StudentManager();
+        Student student = new Student("Nate", 1106, 3.3);
+        manager.addStudent(student);
+
+        boolean result = manager.updateStudent(1106, "Noah", 5.9);
+
+        assertFalse(result);
+        assertEquals(3.3, manager.findStudent(1106).getGpa(), 0.001);
+    }
+
 
 }
